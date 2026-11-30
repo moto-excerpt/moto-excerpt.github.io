@@ -647,7 +647,9 @@ details[open] summary{margin-bottom:10px}
 .t-scopew .sw-rec i{display:block;width:7px;height:7px;border-radius:50%;background:var(--sct)}
 .t-scopew .sw-no{flex:none;font-size:11px;color:var(--hlc);border:1.5px solid var(--hlc);border-radius:4px;padding:4px 8px 2px;letter-spacing:.14em}
 .t-scopew .sw-b{flex:none;width:28px;height:24px;border:1.5px solid var(--hlc);border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--swb)}
-.t-scopew .sw-win{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background-color:var(--bg);background-repeat:no-repeat;border:1.5px solid var(--swe);border-radius:3px;padding:26px 32px 22px}
+.t-scopew .sw-win{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;background-color:var(--bg);border:1.5px solid var(--swe);border-radius:3px;padding:26px 32px 22px}
+.t-scopew .sw-ret{position:absolute;right:-40px;bottom:-40px;width:260px;height:260px;display:block;pointer-events:none}
+.t-scopew .sw-win>*:not(.sw-ret){position:relative}
 .t-scopew .sw-kick{flex:none;display:flex;align-items:center;gap:9px;margin-bottom:16px;font-size:10.5px;color:var(--hlc)}
 .t-scopew .sw-kick i{display:block;width:16px;height:1.5px;background:var(--hlc)}
 .t-scopew .sw-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:26px}
@@ -1614,7 +1616,7 @@ function cardShell(c,pi,body){
    const e=c.hl,sv=d=>`<svg class="svgi" width="11" height="11" viewBox="0 0 10 10"><path d="${d}" fill="none" stroke="${e}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
    const ret=`<svg class="svgi" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="${e}" stroke-width="1.5"/><circle cx="10" cy="10" r="1.6" fill="${red}"/><path d="M10 0v5M10 15v5M0 10h5M15 10h5" stroke="${e}" stroke-width="1.5"/></svg>`;
    inner=bg+`<div class="sw"><div class="sw-ti">${ret}<b>${title}</b><span class="sw-rec sc-lbl"><i></i>REC</span>${n?`<span class="sw-no sc-lbl">NO. ${n}</span>`:''}<i class="sw-b">${sv('M1 8h8')}</i><i class="sw-b">${sv('M1 1h8v8H1z')}</i><i class="sw-b">${sv('M1 1l8 8M9 1 1 9')}</i></div>`+
-    `<div class="sw-win" style="background-image:url('${scopeRet(c.hl)}');background-size:260px 260px;background-position:right -40px bottom -40px">${sub?`<div class="sw-kick sc-lbl"><i></i><span>${sub}</span></div>`:''}<div class="sw-body">${place==='top'?phEl:''}${tx}${side?phEl:''}</div></div>`+
+    `<div class="sw-win"><img class="sw-ret" alt="" src="${scopeRet(c.hl)}">${sub?`<div class="sw-kick sc-lbl"><i></i><span>${sub}</span></div>`:''}<div class="sw-body">${place==='top'?phEl:''}${tx}${side?phEl:''}</div></div>`+
     `<div class="sw-ft">${who?`<span class="sw-who">${who}</span>`:''}${credit?`<span>${credit}</span>`:''}<span class="sw-pn sc-lbl">${pg||ts}</span></div></div>`;
   }
  }
